@@ -1,0 +1,35 @@
+---
+name: Lint
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  addon:
+    name: Add-on configuration
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Run the Home Assistant add-on linter
+        uses: frenck/action-addon-linter@v2
+        with:
+          path: "./syslog_collector"
+
+  shellcheck:
+    name: ShellCheck
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      # shellcheck is preinstalled on GitHub-hosted runners. It cannot infer
+      # the shell from the `#!/usr/bin/with-contenv bashio` shebang, so the
+      # shell is forced here as well as by the directive in run.sh.
+      - name: Run ShellCheck on run.sh
+        run: shellcheck --shell=bash syslog_collector/run.sh
