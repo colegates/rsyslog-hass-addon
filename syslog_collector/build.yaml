@@ -1,0 +1,10 @@
+---
+# https://developers.home-assistant.io/docs/add-ons/configuration#add-on-extended-build
+#
+# Pinned to the Alpine 3.24 base images rather than `latest` so that a rebuild
+# is reproducible and an Alpine major-version bump cannot silently break the
+# build on your host. Package updates within 3.24 (including rsyslog security
+# fixes) are still picked up on every rebuild.
+build_from:
+  aarch64: ghcr.io/home-assistant/aarch64-base:3.24
+  amd64: ghcr.io/home-assistant/amd64-base:3.24

@@ -1,0 +1,35 @@
+---
+# https://developers.home-assistant.io/docs/add-ons/configuration
+name: Syslog Collector
+version: "1.0.0"
+slug: syslog_collector
+description: rsyslog collector writing per-host daily log files to /share/syslog
+url: https://github.com/colegates/rsyslog-hass-addon/tree/main/syslog_collector
+arch:
+  - aarch64
+  - amd64
+
+# No `image:` key on purpose. Home Assistant builds this add-on locally on the
+# host from the Dockerfile using build.yaml, so there is nothing to publish or
+# pull from a registry.
+
+# rsyslogd is the only long-running process, so it is started directly by
+# run.sh as PID 1. s6-overlay v3 refuses to start unless it is PID 1 itself,
+# so its init must be disabled for this pattern to work.
+init: false
+
+map:
+  - type: share
+    read_only: false
+
+ports:
+  514/udp: 514
+  514/tcp: 514
+ports_description:
+  514/udp: Syslog (UDP) - use this for the UDM Pro
+  514/tcp: Syslog (TCP) - optional, more reliable on busy links
+
+options:
+  retention_days: 30
+schema:
+  retention_days: int(1,365)
